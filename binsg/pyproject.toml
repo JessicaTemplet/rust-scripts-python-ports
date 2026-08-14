@@ -1,0 +1,20 @@
+[project]
+name = "binsg"
+version = "0.1.0"
+description = "A tiny local semantic grep: binary-quantized embedding search over text files and directories (Python port of the Rust original)."
+requires-python = ">=3.13"
+authors = [{ name = "Jessica Templet" }]
+dependencies = ["numpy>=2.0", "pathspec>=0.11"]
+
+[project.optional-dependencies]
+# Only needed for binsg.sentence_embedder / the CLI's default embedding
+# backend. binsg.format / binsg.indexer / binsg.search work against any
+# TextEmbedder without this.
+embedder = ["sentence-transformers>=3.0"]
+
+[project.scripts]
+binsg = "binsg.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

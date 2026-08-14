@@ -1,0 +1,7 @@
+numpy>=2.0
+pathspec>=0.12
+
+# Optional: only needed for binsg.sentence_embedder / the CLI's default
+# embedding backend. Install separately if you want to run `binsg index`
+# or `binsg search` with the built-in local model:
+#   pip install sentence-transformers
